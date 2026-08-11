@@ -14,12 +14,16 @@
   --danger: #b03030;
   --border: #ddd9cf;
   --row-current: #eef7f1;
+  --header-text: #ffffff;
+  --emph: #1c4532;      /* running totals, made-bid scores */
+  --tag-bg: #dcefe4;    /* phase tag in the entry panel */
+  --tag-text: #1c4532;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   --radius: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141613;
     --surface: #1e211d;
     --surface-2: #262a25;
@@ -33,8 +37,34 @@
     --danger: #e07070;
     --border: #33372f;
     --row-current: #1c2a21;
+    --header-text: #eceae4;
+    --emph: #e2b25c;
+    --tag-bg: #33290f;
+    --tag-text: #e2b25c;
     --shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   }
+}
+
+/* explicit dark choice (data-theme stamp) wins over the OS setting */
+:root[data-theme="dark"] {
+  --bg: #141613;
+  --surface: #1e211d;
+  --surface-2: #262a25;
+  --text: #eceae4;
+  --text-dim: #9b9a92;
+  --accent: #3f8f66;
+  --accent-text: #0b130e;
+  --accent-soft: #1d3328;
+  --gold: #e2b25c;
+  --gold-soft: #33290f;
+  --danger: #e07070;
+  --border: #33372f;
+  --row-current: #1c2a21;
+  --header-text: #eceae4;
+  --emph: #e2b25c;
+  --tag-bg: #33290f;
+  --tag-text: #e2b25c;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 * { box-sizing: border-box; }
@@ -167,10 +197,7 @@ button {
   gap: 10px;
   padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
   background: var(--accent);
-  color: #fff;
-}
-@media (prefers-color-scheme: dark) {
-  .game-header { color: var(--text); }
+  color: var(--header-text);
 }
 .round-title { font-size: 19px; font-weight: 700; }
 .round-sub { font-size: 14px; opacity: 0.85; }
@@ -223,11 +250,8 @@ button {
   top: 37px;
   font-size: 17px;
   font-weight: 800;
-  color: var(--accent);
+  color: var(--emph);
   z-index: 3;
-}
-@media (prefers-color-scheme: dark) {
-  .score-table thead tr.totals-row th { color: var(--gold); }
 }
 .score-table .col-round {
   position: sticky;
@@ -252,10 +276,7 @@ button {
 .score-cell { min-width: 64px; }
 .score-cell .bid-line { font-size: 12px; color: var(--text-dim); display: block; }
 .score-cell .pts { font-weight: 700; }
-.score-cell .pts.made { color: var(--accent); }
-@media (prefers-color-scheme: dark) {
-  .score-cell .pts.made { color: var(--gold); }
-}
+.score-cell .pts.made { color: var(--emph); }
 .score-cell.pending .bid-line { color: var(--text-dim); }
 tr.current-round td { background: var(--row-current); }
 tr.current-round .col-round { background: var(--row-current); }
@@ -277,14 +298,11 @@ tr.current-round .col-round { background: var(--row-current); }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--tag-bg);
+  color: var(--tag-text);
   border-radius: 6px;
   padding: 2px 8px;
   margin-right: 8px;
-}
-@media (prefers-color-scheme: dark) {
-  .entry-phase .phase-tag { color: var(--gold); background: var(--gold-soft); }
 }
 
 .entry-chips {

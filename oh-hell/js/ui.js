@@ -508,18 +508,28 @@ export function init() {
     render();
   });
 
-  // Menu
-  $('btn-menu').addEventListener('click', () => { $('menu-sheet').hidden = false; });
+  // Menu. Abandon uses tap-again confirmation — native confirm() dialogs are
+  // unreliable in standalone PWAs and sandboxed embeds.
+  const abandonBtn = $('btn-menu-new');
+  const disarmAbandon = () => {
+    delete abandonBtn.dataset.armed;
+    abandonBtn.textContent = 'Abandon & new game';
+  };
+  $('btn-menu').addEventListener('click', () => { disarmAbandon(); $('menu-sheet').hidden = false; });
   $('btn-menu-close').addEventListener('click', () => { $('menu-sheet').hidden = true; });
   $('btn-menu-history').addEventListener('click', () => { $('menu-sheet').hidden = true; openHistory(); });
-  $('btn-menu-new').addEventListener('click', () => {
-    $('menu-sheet').hidden = true;
-    if (confirm('Abandon this game and start a new one?')) {
-      store.clearGame();
-      entry = null;
-      setScreen('setup');
-      initSetup();
+  abandonBtn.addEventListener('click', () => {
+    if (abandonBtn.dataset.armed !== '1') {
+      abandonBtn.dataset.armed = '1';
+      abandonBtn.textContent = 'Really abandon? Tap again';
+      return;
     }
+    disarmAbandon();
+    $('menu-sheet').hidden = true;
+    store.clearGame();
+    entry = null;
+    setScreen('setup');
+    initSetup();
   });
 
   // Summary
