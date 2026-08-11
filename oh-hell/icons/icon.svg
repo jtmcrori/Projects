@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1c4532"/>
+  <g transform="rotate(-12 256 276)">
+    <rect x="126" y="116" width="200" height="290" rx="26" fill="#f6f4ef" stroke="#b7791f" stroke-width="10"/>
+  </g>
+  <g transform="rotate(8 276 276)">
+    <rect x="196" y="126" width="200" height="290" rx="26" fill="#ffffff" stroke="#1b1b18" stroke-width="8"/>
+    <text x="296" y="308" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="150" font-weight="800" fill="#b03030" text-anchor="middle">♥</text>
+    <text x="232" y="196" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#b03030" text-anchor="middle">A</text>
+  </g>
+</svg>
