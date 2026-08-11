@@ -6,18 +6,17 @@
   --surface-2: #eceae3;
   --text: #1b1b18;
   --text-dim: #6f6d66;
-  --accent: #1c4532;
+  --accent: #8e2430;
   --accent-text: #ffffff;
-  --accent-soft: #dcefe4;
+  --accent-soft: #f7dfe0;
   --gold: #b7791f;
   --gold-soft: #fdf3dd;
-  --danger: #b03030;
   --border: #ddd9cf;
-  --row-current: #eef7f1;
+  --row-current: #faf0ef;
   --header-text: #ffffff;
-  --emph: #1c4532;      /* running totals, made-bid scores */
-  --tag-bg: #dcefe4;    /* phase tag in the entry panel */
-  --tag-text: #1c4532;
+  --emph: #8e2430;      /* running totals, made-bid scores */
+  --tag-bg: #f7dfe0;    /* phase tag in the entry panel */
+  --tag-text: #8e2430;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   --radius: 14px;
 }
@@ -29,14 +28,13 @@
     --surface-2: #262a25;
     --text: #eceae4;
     --text-dim: #9b9a92;
-    --accent: #3f8f66;
-    --accent-text: #0b130e;
-    --accent-soft: #1d3328;
+    --accent: #d05e5e;
+    --accent-text: #1a0d0d;
+    --accent-soft: #3a1d1d;
     --gold: #e2b25c;
     --gold-soft: #33290f;
-    --danger: #e07070;
     --border: #33372f;
-    --row-current: #1c2a21;
+    --row-current: #2a1b1b;
     --header-text: #eceae4;
     --emph: #e2b25c;
     --tag-bg: #33290f;
@@ -52,14 +50,13 @@
   --surface-2: #262a25;
   --text: #eceae4;
   --text-dim: #9b9a92;
-  --accent: #3f8f66;
-  --accent-text: #0b130e;
-  --accent-soft: #1d3328;
+  --accent: #d05e5e;
+  --accent-text: #1a0d0d;
+  --accent-soft: #3a1d1d;
   --gold: #e2b25c;
   --gold-soft: #33290f;
-  --danger: #e07070;
   --border: #33372f;
-  --row-current: #1c2a21;
+  --row-current: #2a1b1b;
   --header-text: #eceae4;
   --emph: #e2b25c;
   --tag-bg: #33290f;
