@@ -1,0 +1,4 @@
+splink>=5,<6
+pandas>=2
+openpyxl>=3.1
+faker>=30
